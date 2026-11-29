@@ -42,3 +42,9 @@ This repo has the most debt of the three fronts: 18 functions above 10 (`AdminPa
 - A dedicated refactor of the debt (starting with `AdminPanel.jsx`, `ListManager.jsx`, `Home.jsx`) is a
   candidate for a future change; not done here.
 - The playbook v2.13 text lives in `module-docs`.
+
+## Version history
+| Date | State | Proof |
+|---|---|---|
+| 2026-11-29 | Built on `chore/complexity-cap` (`2dfc64e`): `npm run lint` exit 0, `npm test` 50 files, 547/547 | commands above |
+| 2026-11-29 | CI `Lint, test, and build` green on `2dfc64e`; PR #14 merged with a merge commit (`0264619`), authorized by the owner naming the PR. Lint config only: nothing to deploy | `gh pr view 14` shows `MERGED` |
