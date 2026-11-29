@@ -65,8 +65,11 @@ names.
   `name` is a number, or a numeric `demographic_name`), the old code had set the original genres
   (and maybe titles) before throwing; the new one computes first and sets none. Both then retry on
   the card's data, throw again and end the load the same way; the next load overwrites the originals.
-- **Not run:** the Playwright admin E2E (`test/e2e/admin.spec.js`): it needs the local API and the
-  Docker MariaDB, and Docker Desktop was not running.
+- Playwright, on this branch against the local stack: `animecream-mariadb` container, `module-api`
+  rebuilt (`npm run build`) and started with `EMAILHOST=invalid.example.invalid node dist/index.js`
+  (`/health` UP, uptime 23 s, the new process on port 3001). `npm run test:e2e` → 5/5 in 23.5 s,
+  `admin.spec.js` included (logs in, opens the Admin tab, creates a series through the form; its
+  `afterEach` deletes it through the API). The API was stopped afterwards.
 
 ## Files created / modified
 - `src/Components/Admin/AdminPanel.jsx` — state, effects, the submit's flow and the layout.
@@ -74,6 +77,5 @@ names.
 - `.eslintrc.cjs` — `AdminPanel.jsx` removed from the per-file ceilings.
 
 ## Pending / out of scope
-- The Playwright admin E2E, run with the local stack before or after the merge.
 - The other files on the ceiling list (`ListManager.jsx` 35, `Home.jsx` 34, …), each in its own
   change.
