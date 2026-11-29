@@ -77,5 +77,13 @@ names.
 - `.eslintrc.cjs` — `AdminPanel.jsx` removed from the per-file ceilings.
 
 ## Pending / out of scope
+- The owner's test of the Admin panel in production, then the merge of PR #15 the same day (or a
+  redeploy from `main`), as E.4 asks for a branch deploy.
 - The other files on the ceiling list (`ListManager.jsx` 35, `Home.jsx` 34, …), each in its own
   change.
+
+## Version history
+| Date | State | Proof |
+|---|---|---|
+| 2026-11-29 | Built on the branch (`9c37410`): unit 547/547 at 100 %, lint, build, Playwright 5/5 local; CI green on `9c37410`; PR #15 open | commands above |
+| 2026-11-29 | Deployed to production from the branch at the owner's request, for the owner's test before the merge (`npm run bup`: seed 512 series, 0 stale; `sw.js` 3.3.36 → 3.3.37; "No error found"). Before: `/version.json` commit `3b6ac09`, branch `feature/20261120-cyfer-v2`, `sw.js` 3.3.36 | `/version.json` commit `9c37410`, branch `refactor/20261129-adminpanel-complexity`, `dirty: true` (the `sw.js` bump, committed right after); the page loads `index-16f9d235.js`, the bundle just built; `sw.js` 3.3.37. Rollback: `npm run bup` from `main` |
