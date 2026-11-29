@@ -51,7 +51,6 @@ module.exports = {
     // Ratchet: files that were already above 10 on 2026-11-29 are capped at their highest
     // function, so they cannot get worse. Lower a ceiling when a refactor lowers the file's
     // maximum; remove the file from this list when it reaches 10.
-    { files: ['src/Components/Admin/AdminPanel.jsx'], rules: { complexity: ['error', 51] } },
     { files: ['src/Components/MyLists/ListManager.jsx'], rules: { complexity: ['error', 35] } },
     { files: ['src/Components/Home/Home.jsx'], rules: { complexity: ['error', 34] } },
     { files: ['src/helpers/catalogStorage.js'], rules: { complexity: ['error', 24] } },
