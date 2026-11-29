@@ -41,5 +41,22 @@ module.exports = {
       files: ['test/e2e/**/*.spec.js'],
       env: { node: true, browser: false },
     },
+    {
+      // Complexity cap (playbook v2.13, proposals/20261129-playbook-v2.13-ub-mode.md in
+      // module-docs). Every function in src stays at cyclomatic complexity 10 or less. At 100%
+      // coverage this is the same as CRAP < 10.
+      files: ['src/**/*.js', 'src/**/*.jsx'],
+      rules: { complexity: ['error', 10] },
+    },
+    // Ratchet: files that were already above 10 on 2026-11-29 are capped at their highest
+    // function, so they cannot get worse. Lower a ceiling when a refactor lowers the file's
+    // maximum; remove the file from this list when it reaches 10.
+    { files: ['src/Components/Admin/AdminPanel.jsx'], rules: { complexity: ['error', 51] } },
+    { files: ['src/Components/MyLists/ListManager.jsx'], rules: { complexity: ['error', 35] } },
+    { files: ['src/Components/Home/Home.jsx'], rules: { complexity: ['error', 34] } },
+    { files: ['src/helpers/catalogStorage.js'], rules: { complexity: ['error', 24] } },
+    { files: ['src/Components/CardRow/CardRow.jsx'], rules: { complexity: ['error', 22] } },
+    { files: ['src/Components/Tab/Tab.jsx'], rules: { complexity: ['error', 19] } },
+    { files: ['src/App.jsx', 'src/helpers/helpHttp.js'], rules: { complexity: ['error', 13] } },
   ],
 }
