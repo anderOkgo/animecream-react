@@ -42,7 +42,7 @@ module.exports = {
       env: { node: true, browser: false },
     },
     {
-      // Complexity cap (playbook v2.13, proposals/20261129-playbook-v2.13-ub-mode.md in
+      // Complexity cap (playbook DEVELOPMENT-PROCESS.md §4 rule 9 and D.1 "Complexity cap" in
       // module-docs). Every function in src stays at cyclomatic complexity 10 or less. At 100%
       // coverage this is the same as CRAP < 10.
       files: ['src/**/*.js', 'src/**/*.jsx'],
