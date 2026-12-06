@@ -1,5 +1,11 @@
 # Executable Specification Roadmap
 
+> **Status of this file (2026-12-06): a dated history, all phases DONE.** Its numbers and "not yet"
+> statements describe the day they were written (July 2026), not today. Current facts live in one
+> place each: scripts in `package.json`, coverage thresholds (now 100% for statements, branches,
+> functions and lines) in `vite.config.js`, the complexity cap in `.eslintrc.cjs`, CI in
+> `.github/workflows/ci.yml`, E2E in `playwright.config.js` and `test/e2e/`.
+
 ## Goal
 
 Turn this codebase into a base solid enough to produce an **executable specification**: documentation precise enough that an AI (or a new developer) could regenerate this frontend from scratch, using an automated test suite (unit/component, and browser-driven E2E) as the acceptance criteria the regenerated app must pass.

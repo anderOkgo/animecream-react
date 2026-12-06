@@ -14,10 +14,12 @@ npm run preview  # preview a production build locally
 ## Quality gates
 
 ```bash
-npm run lint      # eslint src --ext js,jsx --max-warnings 0
+npm run lint      # eslint src --ext js,jsx --max-warnings 0 (includes the complexity cap, see .eslintrc.cjs)
 npm run test      # vitest run
-npm run test:cov  # vitest run --coverage
+npm run test:cov  # vitest run --coverage (100% thresholds, see vite.config.js)
 npm run test:e2e  # Playwright, against a real local module-api -- see below
+npm run smoke     # post-deploy check of the live site, read-only (scripts/smoke-check.mjs)
+npm run parity    # offline catalog filter vs the API, local module-api only (scripts/offline-parity.mjs)
 ```
 
 `lint`, `test:cov`, and `build` run in CI on every push/PR to `main` — see `.github/workflows/ci.yml`. `test:e2e` does **not** run in CI (no backend available there); it's local/manual only.
@@ -34,8 +36,11 @@ The admin-login test needs real credentials: copy `.env.e2e.local.example` to `.
 
 ## Deploy
 
-`npm run bup` bumps the service-worker version, builds, and syncs the built assets to production over FTP (`com/db-sync-FTP-both.bat`, requires local FTP credentials). `npm run up` only does the FTP sync of the current build, with no version bump.
+`npm run bup` refreshes the SEO seed (`npm run seed`, `scripts/sync-initial-data.mjs`), bumps the service-worker version (`scripts/bump-sw-version.cjs`), builds, and syncs the built assets to production over FTP (`com/db-sync-FTP-both.bat`, requires local FTP credentials). `npm run up` only does the FTP sync of the current build, with no version bump.
 
 ## Docs
 
-`docs/specification-roadmap.md` tracks the ongoing effort to make this codebase's test suite precise enough to serve as an executable specification (mirrors the sibling `finan-react` and backend `module-api` repos' roadmaps) — read it for the current state of testing/coverage/CI and what's still open.
+- `docs/SPECIFICATION.md` — the generative design rules (how new code should be shaped to belong here).
+- `docs/EXPERIENCE.md` — lessons learned in this repo.
+- `docs/specification-roadmap.md` — the dated history of the effort to make the test suite an executable specification (all phases done; it mirrors the sibling `finan-react` and `module-api` roadmaps). It is history, not the current state: for that read `package.json`, `vite.config.js` and the CI workflow.
+- `docs/changes/` — one doc per change.

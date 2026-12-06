@@ -20,6 +20,10 @@ Part D.1 for the workspace annex (environments, release, known traps).
   reuses the ID from the spec's change log and states `Implements: SPEC vX.Y`.
 - Before creating a change doc, search this repo's `docs/changes/` and the
   spec's change log; update an existing doc instead of creating a new one.
+- Quality gates (CI: lint, `test:cov`, build): coverage thresholds are 100% (`vite.config.js`) and
+  every function in `src` is capped at cyclomatic complexity 10, with a per-file ratchet for the
+  files above 10 on 2026-11-29 (`.eslintrc.cjs`, playbook §4 rule 9). A ceiling is only lowered,
+  never raised.
 - **PR or `main`** (playbook E.12): a change that touches only Markdown
   (`*.md`) is committed straight to `main`. Anything else (code, scripts,
   config), even mixed with docs, goes through a branch and a PR that the

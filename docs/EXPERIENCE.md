@@ -15,7 +15,7 @@ Each lesson says what happened, why, and what to do. Add a lesson when a change 
 - **Copied files keep their history.** `data.service.js` came from Finanz and pointed at `api/finan/...`, routes
   this app never had; only `.boot()` was real. Delete what a copy doesn't use.
 - **A dead-looking handler may mean a missing button.** `_handleTop100Click` stayed named that way to flag it,
-  instead of guessing.
+  instead of guessing; the Top 100 button has since been wired in `Home.jsx` (`handleTop100`).
 
 ## Catalog and offline
 
@@ -68,4 +68,4 @@ Each lesson says what happened, why, and what to do. Add a lesson when a change 
 
 Known gaps are in `module-docs/apps/animecream/SPEC.md` §Gaps, not here.
 
-**Last verified against source:** 2026-11-05
+**Last verified against source:** 2026-12-06
