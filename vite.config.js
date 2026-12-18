@@ -34,7 +34,7 @@ export default defineConfig({
       // Change 20261114-animecream-coverage-100.
       include: ['src/**/*.{js,jsx}'],
       exclude: ['src/**/__tests__/**', 'src/**/*.test.*', 'src/main.jsx'],
-      // 100% on every metric (Animecream SPEC G11): a new line needs its test
+      // 100% on every metric (AnimeCream SPEC G11): a new line needs its test
       thresholds: {
         statements: 100,
         branches: 100,
