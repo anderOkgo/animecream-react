@@ -16,7 +16,7 @@ describe('LanguageProvider, document and storage', () => {
     setBrowserLanguage('es-CO');
     const { result } = renderHook(() => useLanguage(), { wrapper });
     expect(result.current.language).toBe('es');
-    expect(document.title).toMatch(/^Animecream - Descubre/);
+    expect(document.title).toMatch(/^AnimeCream - Descubre/);
     expect(meta().content).toMatch(/^Descubre/);
   });
 
@@ -25,7 +25,7 @@ describe('LanguageProvider, document and storage', () => {
     const { result } = renderHook(() => useLanguage(), { wrapper });
     act(() => result.current.toggleLanguage());
     expect(result.current.language).toBe('en');
-    expect(document.title).toMatch(/^Animecream - Discover/);
+    expect(document.title).toMatch(/^AnimeCream - Discover/);
     expect(meta().content).toMatch(/^Discover/);
     expect(localStorage.getItem('lang')).toBe('en');
   });

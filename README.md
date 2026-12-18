@@ -47,7 +47,7 @@ The admin-login test needs real credentials: copy `.env.e2e.local.example` to `.
 
 ## Working in this repo (people and AI agents)
 
-This repo is part of the Animecream workspace (`D:\Proyectos`). Follow
+This repo is part of the AnimeCream workspace (`D:\Proyectos`). Follow
 `../module-docs/DEVELOPMENT-PROCESS.md` — Part E for the multi-repo rules,
 Part D.1 for the workspace annex (environments, release, known traps).
 What the project is, its commands and the E2E set-up are in the sections above (Development, Quality gates, Deploy).

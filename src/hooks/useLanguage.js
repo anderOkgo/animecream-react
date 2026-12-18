@@ -275,7 +275,7 @@ const translations = {
     doubleClick: 'Double click',
     pleaseFillThisField: 'Please fill out this field',
     noDataFound: 'No Data Found',
-    installApp: 'Install Animecream',
+    installApp: 'Install AnimeCream',
     installAppDescription: 'Add it to your home screen for quick, full-screen access.',
     installAppIosDescription: "Tap the Share icon, then \"Add to Home Screen\" to install.",
     install: 'Install',
@@ -547,7 +547,7 @@ const translations = {
     doubleClick: 'Doble clic',
     pleaseFillThisField: 'Por favor, completa este campo',
     noDataFound: 'No se encontraron resultados',
-    installApp: 'Instalar Animecream',
+    installApp: 'Instalar AnimeCream',
     installAppDescription: 'Agrégala a tu pantalla de inicio para un acceso rápido y a pantalla completa.',
     installAppIosDescription: 'Toca el ícono de Compartir y luego "Añadir a pantalla de inicio" para instalarla.',
     install: 'Instalar',
@@ -582,12 +582,12 @@ const applyDocumentLanguage = (language) => {
   }
   if (language === 'es') {
     metaDescription.content =
-      'Descubre las mejores recomendaciones de anime de todos los tiempos en Animecream. Explora clasificaciones, Top 10, y más. Crea tus listas, compártelas y encuentra tus animes favoritos. ¡Bienvenid@!';
-    document.title = 'Animecream - Descubre las Mejores Recomendaciones de Anime';
+      'Descubre las mejores recomendaciones de anime de todos los tiempos en AnimeCream. Explora clasificaciones, Top 10, y más. Crea tus listas, compártelas y encuentra tus animes favoritos. ¡Bienvenid@!';
+    document.title = 'AnimeCream - Descubre las Mejores Recomendaciones de Anime';
   } else {
     metaDescription.content =
-      'Discover the best anime recommendations of all time on Animecream. Explore rankings, Top 10 lists, and more. Create and share your own lists, and find your favorite anime. Welcome!';
-    document.title = 'Animecream - Discover the Best Anime Recommendations';
+      'Discover the best anime recommendations of all time on AnimeCream. Explore rankings, Top 10 lists, and more. Create and share your own lists, and find your favorite anime. Welcome!';
+    document.title = 'AnimeCream - Discover the Best Anime Recommendations';
   }
 };
 
