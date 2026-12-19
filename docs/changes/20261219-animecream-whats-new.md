@@ -1,6 +1,6 @@
 # What's new: notice on entry, history page and the question on a replacement
 
-**Date:** 2026-12-19 · **Branch:** `feature/20261219-animecream-whats-new` · **Released in:** not yet
+**Date:** 2026-12-19 · **Branch:** `feature/20261219-animecream-whats-new` · **Released in:** https://animecream.com, 2026-12-19, from the branch (PR #18, `sw.js` 3.3.39)
 **Implements:** `module-docs/apps/animecream/SPEC.md` v0.9 — §8.3, §8.6; `design/News.dc.html`,
 `design/Replace.dc.html`, and the notice and tag in `design/Main.dc.html`
 **Change ID:** `20261219-animecream-whats-new` (the same in `module-data` and `module-api`)
@@ -55,4 +55,5 @@ replacement would be saved as a plain edit. `sw.js` is already at 3.3.39, so rel
 ## Version history
 | Date | Change |
 |---|---|
+| 2026-12-19 | Deployed (`version.json` 9316703). `npm run smoke` 7/7. In a browser: `/novedades` opens directly and says there are no changes yet, goes back to the catalog, and opens from the toolbar. Still to see with the first real edit: a line and the notice |
 | 2026-12-19 | Built and verified locally |
