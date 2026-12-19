@@ -6,6 +6,8 @@ import * as news from '../newsData';
 
 const TEXTS = {
   newsNotice: 'Since: {what}',
+  newsFirstNotice: '14 days: {what}, in {button}',
+  whatsNew: 'News',
   newsAnd: 'and',
   newsSeriesOne: '{n} serie',
   newsSeriesMany: '{n} series',
@@ -88,6 +90,10 @@ describe('the texts', () => {
     [0, 3, 'Since: 3 changes'],
   ])('the notice of %i and %i', (new_series, top10_changes, text) => {
     expect(news.noticeText(t, { new_series, top10_changes })).toBe(text);
+  });
+
+  it('the notice of a first visit, with where to find them', () => {
+    expect(news.noticeText(t, { first: true, new_series: 2, top10_changes: 0 })).toBe('14 days: 2 series, in News');
   });
 
   it.each([

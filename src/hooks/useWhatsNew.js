@@ -2,7 +2,13 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { NEWS_PATH, isNewsPath, readLastSeen, writeLastSeen, fetchSummary } from '../Components/WhatsNew/newsData';
 
 const NO_IDS = [];
-const hasNews = (summary) => summary.new_series > 0 || summary.top10_changes > 0;
+
+/** What the notice tells: on a first visit, the series that entered in the last 14 days; null when nothing. */
+const noticeOf = (summary, lastSeen) => {
+  const first = lastSeen === null;
+  const notice = first ? { first, new_series: summary.new_ids.length, top10_changes: 0 } : summary;
+  return notice.new_series > 0 || notice.top10_changes > 0 ? notice : null;
+};
 
 /**
  * What's new (SPEC §8): the notice on entry, the ids with the "New" tag, and whether the page is open.
@@ -13,6 +19,7 @@ export const useWhatsNew = (navigation) => {
   const [landed, setLanded] = useState(() => isNewsPath());
   const [notice, setNotice] = useState(null);
   const [newIds, setNewIds] = useState(NO_IDS);
+  const [isMarked, setIsMarked] = useState(false); // the toolbar button, from the notice until it is used
   const latestIdRef = useRef(null);
 
   const view = navigation?.currentState?.type ?? 'initial';
@@ -35,8 +42,10 @@ export const useWhatsNew = (navigation) => {
       if (cancelled || !summary) return;
       setNewIds(summary.new_ids);
       latestIdRef.current = summary.latest_id;
-      if (lastSeen !== null && hasNews(summary) && !isOpenRef.current) setNotice(summary);
-      else writeLastSeen(summary.latest_id);
+      const toTell = isOpenRef.current ? null : noticeOf(summary, lastSeen);
+      setNotice(toTell);
+      setIsMarked(toTell !== null);
+      if (!toTell) writeLastSeen(summary.latest_id);
     };
     load();
     return () => {
@@ -55,6 +64,12 @@ export const useWhatsNew = (navigation) => {
     navigation.pushHistory('news');
   };
 
+  /** With the toolbar button: the person found it, so the mark goes. */
+  const openFromToolbar = () => {
+    setIsMarked(false);
+    open();
+  };
+
   const close = () => {
     if (view === 'news') navigation.goBack();
     else setLanded(false);
@@ -71,5 +86,5 @@ export const useWhatsNew = (navigation) => {
   );
   const catalogNavigation = navigation && { ...navigation, pushHistory: pushFromCatalog };
 
-  return { isOpen, open, close, notice, dismissNotice, newIds, catalogNavigation };
+  return { isOpen, isMarked, open, openFromToolbar, close, notice, dismissNotice, newIds, catalogNavigation };
 };

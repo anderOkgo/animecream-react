@@ -23,6 +23,7 @@ import {
 } from '../../helpers/catalogStorage';
 import { Helmet } from 'react-helmet-async';
 import { isNewsPath } from '../WhatsNew/newsData';
+import NewsButton from '../WhatsNew/NewsButton';
 
 // An error payload is only ever set as { type: 'i18nKey', key } or { type: 'http', err } with the
 // API's err (always an object), and resolved only when there is one, so the old checks for a missing
@@ -65,6 +66,7 @@ const Home = ({
   navigation,
   onShowListManager,
   onShowNews,
+  isNewsMarked = false,
   newsNotice = null,
   newIds,
 }) => {
@@ -1047,9 +1049,7 @@ const Home = ({
           <button className="toolbar-btn top250-btn" onClick={handleTop250} title="Top 250">
             Top 250
           </button>
-          <button className="toolbar-btn" onClick={onShowNews}>
-            {translate('whatsNew')}
-          </button>
+          <NewsButton t={translate} isMarked={isNewsMarked} onClick={onShowNews} />
         </div>
       )}
       {newsNotice}

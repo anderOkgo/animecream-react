@@ -6,12 +6,14 @@ import { useNavigationHistory } from '../../../hooks/useNavigationHistory';
 
 // What's new inside the app: the notice, the address, the history of the device and the catalog behind
 vi.mock('../../Home/Home', () => ({
-  default: ({ newsNotice, onShowNews, newIds, loadByIds, loadFresh, onSetOptReady, navigation }) => {
+  default: ({ newsNotice, onShowNews, isNewsMarked, newIds, loadByIds, loadFresh, onSetOptReady, navigation }) => {
     onSetOptReady(vi.fn());
     return (
       <div data-testid="home" data-ids={newIds.join()} data-load={JSON.stringify(loadByIds)} data-fresh={String(loadFresh)}>
         {newsNotice}
-        <button onClick={onShowNews}>toolbar-news</button>
+        <button onClick={onShowNews} aria-pressed={isNewsMarked}>
+          toolbar-news
+        </button>
         <button onClick={() => navigation.pushHistory('pagination', { page: 2 })}>pager</button>
       </div>
     );
@@ -56,6 +58,7 @@ const start = async (path = '/') => {
   await act(async () => {});
   return result;
 };
+const isMarked = () => screen.getByText('toolbar-news').getAttribute('aria-pressed') === 'true';
 const isNews = () => screen.queryByTestId('news') !== null;
 // pushHistory ignores a second push within 100 ms, and a back within 150 ms
 const settle = () => act(() => new Promise((resolve) => setTimeout(resolve, 200)));
@@ -67,12 +70,32 @@ beforeEach(() => {
 afterEach(() => window.history.pushState(null, '', '/'));
 
 describe('Tab, what is new', () => {
-  it('says nothing on the first visit, remembers the last change and marks the new series', async () => {
-    helpHttp.get.mockResolvedValue(summary(9, 0, 0, [3, 4]));
+  it('says nothing on a first visit with no new series, and remembers the last change', async () => {
+    helpHttp.get.mockResolvedValue(summary(9));
     await start();
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(isMarked()).toBe(false);
     expect(localStorage.getItem(KEY)).toBe('9');
+  });
+
+  it('tells a first visit the new series, and marks the button until it is used', async () => {
+    helpHttp.get.mockResolvedValue(summary(9, 0, 0, [3, 4]));
+    await start();
     expect(screen.getByTestId('home')).toHaveAttribute('data-ids', '3,4');
+    expect(screen.getByRole('status')).toHaveTextContent('newsFirstNotice');
+    expect(isMarked()).toBe(true);
+    expect(localStorage.getItem(KEY)).toBeNull();
+    await userEvent.click(screen.getByText('newsSee'));
+    expect(localStorage.getItem(KEY)).toBe('9');
+    await settle();
+    await userEvent.click(screen.getByText('back'));
+    await waitFor(() => expect(isNews()).toBe(false));
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(isMarked()).toBe(true);
+    await settle();
+    await userEvent.click(screen.getByText('toolbar-news'));
+    expect(isNews()).toBe(true);
+    expect(isMarked()).toBe(false);
   });
 
   it('says nothing, and moves on, when nothing to tell changed', async () => {

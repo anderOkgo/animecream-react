@@ -225,7 +225,8 @@ function Tab({
                 onShowListManager: () => setShowListManager(true),
                 onScrollToggle: handleScrollToEnd,
                 isAtTop,
-                onShowNews: news.open,
+                onShowNews: news.openFromToolbar,
+                isNewsMarked: news.isMarked,
                 newIds: news.newIds,
                 newsNotice: <NewsNotice t={t} notice={news.notice} onOpen={news.open} onClose={news.dismissNotice} />,
               }}
