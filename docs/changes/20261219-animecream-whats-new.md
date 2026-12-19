@@ -60,5 +60,6 @@ replacement would be saved as a plain edit. `sw.js` is already at 3.3.39, so rel
 ## Version history
 | Date | Change |
 |---|---|
+| 2026-12-19 | PR #18 merged. The owner tested it in production with real edits |
 | 2026-12-19 | Deployed (`version.json` 9316703). `npm run smoke` 7/7. In a browser: `/novedades` opens directly and says there are no changes yet, goes back to the catalog, and opens from the toolbar. Still to see with the first real edit: a line and the notice |
 | 2026-12-19 | Built and verified locally |
