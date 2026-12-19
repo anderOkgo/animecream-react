@@ -36,3 +36,5 @@ This repo only: `npm run seed && npm run build && npm run up`. Rollback: revert 
 | 2026-12-19 | Built and verified locally |
 | 2026-12-19 | PR [animecream-react#19](https://github.com/anderOkgo/animecream-react/pull/19) open, CI green. Deployed: `version.json` served e55fc3b, `sw.js` 3.3.40 |
 | 2026-12-19 | Production browser check and `npm run smoke` **not passed yet**: right after the deploy the host began to reset every connection from the home IP (all subdomains, HTTP and HTTPS), while the site answered 200 from nine other countries. Cause not confirmed; it began during the smoke run and two more browsers opened at the same time. Pending: repeat both, one at a time |
+| 2026-12-19 | Checked in production from another network, one browser at a time: notice, marked button, page and unmarked button OK (the new series were simulated in the browser; the live answer has none today); `npm run smoke` 7/7 |
+| 2026-12-19 | Merged by the owner's instruction: PR animecream-react#19 (6f38875). Nothing to redeploy: only this document changed after e55fc3b |
