@@ -311,6 +311,13 @@
   opacity: 0.8;
 }
 
+.new-tag {
+  background-color: var(--color-highlight);
+  color: var(--black);
+  font-weight: 600;
+  cursor: default;
+}
+
 .year,
 .ep {
   background-color: var(--color-success) !important;

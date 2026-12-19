@@ -3,6 +3,9 @@ import './CardRow.css';
 import { useTextToSpeech } from '../../hooks/useTextToSpeech';
 import { readOptions } from '../../helpers/optionsCache';
 
+/** The series entered the ranking in the last 14 days (SPEC §8.3). */
+const NewTag = ({ t, show }) => show && <span className="tag new-tag">{t('newsTag')}</span>;
+
 export default function CardRow({
   el,
   t,
@@ -13,6 +16,7 @@ export default function CardRow({
   role,
   onEdit,
   onAddToList,
+  isNew = false,
 }) {
   let {
     production_name,
@@ -223,6 +227,7 @@ export default function CardRow({
                   >
                     {`${production_number_chapters} Ep`}
                   </span>
+                  <NewTag t={t} show={isNew} />
                   <span
                     className="tag"
                     onClick={handleDemographicClick}

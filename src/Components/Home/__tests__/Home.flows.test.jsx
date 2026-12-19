@@ -489,6 +489,18 @@ describe('Home, loading a list by ids', () => {
     expect(helpHttp.post).not.toHaveBeenCalledWith(expect.any(String), { body: { id: [2, 1] } });
   });
 
+  it("asks the API for a series opened from What's new, unless offline", async () => {
+    getCachedFullCatalog.mockReturnValue(CAT);
+    const { update } = renderHome({}, '/novedades');
+    await waitFor(() => expect(names()).toBe('Alpha|Beta|Gamma|Delta|Eps')); // not read as a genre
+    helpHttp.post.mockResolvedValue([S(2, 'Replacement', 2020, 1)]);
+    update({ loadByIds: [2], loadFresh: true });
+    await waitFor(() => expect(names()).toBe('Replacement'));
+    isAppOffline.mockReturnValue(true);
+    update({ loadByIds: [2, 1], loadFresh: true });
+    await waitFor(() => expect(names()).toBe('Beta|Alpha'));
+  });
+
   it('says so when no id is valid, or the API fails or errs, and loads a later list', async () => {
     const { update } = renderHome({ loadByIds: ['x'] });
     expect(await screen.findByTestId('message')).toHaveTextContent('Error loading series by IDs');

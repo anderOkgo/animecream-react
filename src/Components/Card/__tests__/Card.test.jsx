@@ -9,9 +9,10 @@ import Card from '../Card';
 // stand-ins that expose the props Card passes them, so tests can drive
 // Card's state from the outside the same way the real children would.
 vi.mock('../../CardRow/CardRow', () => ({
-  default: ({ el, onDelete }) => (
+  default: ({ el, onDelete, isNew }) => (
     <div data-testid={`cardrow-${el.production_ranking_number}`}>
       {el.production_name}
+      {isNew && 'NEW'}
       <button onClick={onDelete}>delete-{el.production_ranking_number}</button>
     </div>
   ),
@@ -43,6 +44,13 @@ const makeSeries = (count) =>
   }));
 
 describe('Card', () => {
+  it('marks the series that are new', () => {
+    const data = makeSeries(2).map((s) => ({ ...s, id: s.production_ranking_number * 10 }));
+    render(<Card data={data} t={t} language="en" newIds={[20]} />);
+    expect(screen.getByTestId('cardrow-2')).toHaveTextContent('NEW');
+    expect(screen.getByTestId('cardrow-1')).not.toHaveTextContent('NEW');
+  });
+
   it('shows the noDataFound message when data is empty', () => {
     render(<Card data={[]} t={t} language="en" />);
     expect(screen.getByText('noDataFound')).toBeInTheDocument();

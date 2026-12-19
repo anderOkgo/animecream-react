@@ -39,6 +39,13 @@ describe('CardRow Component', () => {
   // Note: the read-aloud control renders as an icon button ("▶"/"⏸"),
   // with the translated label only in its `title`/tooltip, not as visible
   // text -- so these assertions target the title, not getByText.
+  it('marks a new series, and only a new one', () => {
+    const { rerender } = render(<CardRow el={mockElement} t={mockT} language="en" isNew />);
+    expect(document.querySelector('.new-tag')).toBeInTheDocument();
+    rerender(<CardRow el={mockElement} t={mockT} language="en" />);
+    expect(document.querySelector('.new-tag')).not.toBeInTheDocument();
+  });
+
   it('renders the read aloud button', () => {
     render(<CardRow el={mockElement} t={mockT} language="en" />);
 

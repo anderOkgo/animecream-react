@@ -3,6 +3,9 @@ import useSwipeableTabs from '../../hooks/useSwipeableTabs';
 import Home from '../Home/Home';
 import AdminPanel from '../Admin/AdminPanel';
 import ListManager from '../MyLists/ListManager';
+import WhatsNew from '../WhatsNew/WhatsNew';
+import NewsNotice from '../WhatsNew/NewsNotice';
+import { useWhatsNew } from '../../hooks/useWhatsNew';
 
 import { isAppOffline } from '../../helpers/catalogStorage';
 import './Tab.css';
@@ -30,6 +33,8 @@ function Tab({
   const [isAdvancedSearchVisible, setIsAdvancedSearchVisible] = useState(false);
   const [showListManager, setShowListManager] = useState(false);
   const [loadByIds, setLoadByIds] = useState(null);
+  const [loadFresh, setLoadFresh] = useState(false);
+  const news = useWhatsNew(navigation);
   const [selectedListId, setSelectedListId] = useState(null);
   const [currentSeries, setCurrentSeries] = useState([]);
   const [isAtTop, setIsAtTop] = useState(true);
@@ -116,8 +121,16 @@ function Tab({
     if (ids && ids.length > 0) {
       setShowListManager(false);
       // Actualizar loadByIds directamente, el useEffect en Home se encargará de la carga
+      setLoadFresh(false);
       setLoadByIds(ids);
     }
+  };
+
+  // From What's new: its own history entry, so going back returns to the page
+  const handleOpenNewsSeries = (id) => {
+    navigation.pushHistory('series', { id });
+    setLoadFresh(true);
+    setLoadByIds([id]);
   };
 
   // The scrolling container of the selected tab. `sectionTabRef` is attached to exactly that tab's
@@ -183,34 +196,49 @@ function Tab({
       icon: '',
       label: t('seriesAndOvas') || 'Series & OVAs',
       component: true && (
-        <Home
-          {...{
-            t,
-            toggleLanguage,
-            onLanguageDoubleClick: handleLanguageDoubleClick,
-            language,
-            setProc,
-            showRealNumbers,
-            setShowRealNumbers,
-            sortOrder,
-            setSortOrder,
-            role,
-            onEditSeries: handleEditSeries,
-            refreshTrigger,
-            isAdvancedSearchVisible,
-            setIsAdvancedSearchVisible,
-            onAddToList: handleAddToList,
-            loadByIds: loadByIds,
-            onSeriesDataChange: setCurrentSeries,
-            onSetOptReady: (setOptFn) => {
-              homeSetOptRef.current = setOptFn;
-            },
-            navigation,
-            onShowListManager: () => setShowListManager(true),
-            onScrollToggle: handleScrollToEnd,
-            isAtTop,
-          }}
-        />
+        <>
+          <div hidden={news.isOpen}>
+            <Home
+              {...{
+                t,
+                toggleLanguage,
+                onLanguageDoubleClick: handleLanguageDoubleClick,
+                language,
+                setProc,
+                showRealNumbers,
+                setShowRealNumbers,
+                sortOrder,
+                setSortOrder,
+                role,
+                onEditSeries: handleEditSeries,
+                refreshTrigger,
+                isAdvancedSearchVisible,
+                setIsAdvancedSearchVisible,
+                onAddToList: handleAddToList,
+                loadByIds: loadByIds,
+                loadFresh,
+                onSeriesDataChange: setCurrentSeries,
+                onSetOptReady: (setOptFn) => {
+                  homeSetOptRef.current = setOptFn;
+                },
+                navigation: news.catalogNavigation,
+                onShowListManager: () => setShowListManager(true),
+                onScrollToggle: handleScrollToEnd,
+                isAtTop,
+                onShowNews: news.open,
+                newIds: news.newIds,
+                newsNotice: <NewsNotice t={t} notice={news.notice} onOpen={news.open} onClose={news.dismissNotice} />,
+              }}
+            />
+          </div>
+          {news.isOpen && (
+            <WhatsNew
+              {...{ t, language, role, setGlobalMessage }}
+              onBack={news.close}
+              onOpenSeries={handleOpenNewsSeries}
+            />
+          )}
+        </>
       ),
     },
   ];
@@ -273,6 +301,14 @@ function Tab({
     // render, which would make this re-run on every render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [navigation?.currentState, navigation?.currentIndex]);
+
+  // What's new opens, and gives back the catalog, at the top
+  const newsWasOpenRef = useRef(news.isOpen);
+  useEffect(() => {
+    if (newsWasOpenRef.current === news.isOpen) return;
+    newsWasOpenRef.current = news.isOpen;
+    getScrollContainer().scrollTo({ top: 0 });
+  }, [news.isOpen]);
 
   // Cargar lista seleccionada al montar
   useEffect(() => {

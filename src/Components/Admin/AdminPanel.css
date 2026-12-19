@@ -317,3 +317,68 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+/* "Is it another series?" */
+.replace-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.replace-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 350px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  outline: none;
+  background: var(--bg-surface);
+}
+
+.replace-dialog h2 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--text-heading);
+}
+
+.replace-dialog p {
+  margin: 0;
+  color: var(--text-body);
+  overflow-wrap: anywhere;
+}
+
+.replace-dialog .replace-image {
+  font-size: 14px;
+}
+
+.replace-dialog button {
+  width: 100%;
+  min-height: 44px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-heading);
+  font: inherit;
+  cursor: pointer;
+}
+
+.replace-dialog .replace-yes {
+  border: 1px solid var(--white);
+  background: var(--brand-primary);
+  color: var(--white);
+  font-weight: bold;
+}
+
+.replace-dialog .replace-no {
+  border: 1px solid var(--border-subtle);
+}
