@@ -1,6 +1,6 @@
 # A notice on the first visit, and the What's new button pointed out
 
-**Date:** 2026-12-19 · **Branch:** `feature/20261219-animecream-first-visit-notice` · **Released in:** not yet
+**Date:** 2026-12-19 · **Branch:** `feature/20261219-animecream-first-visit-notice` · **Released in:** 2026-12-19 (`sw.js` 3.3.40)
 **Implements:** `module-docs/apps/animecream/SPEC.md` v0.9.2 — §8.3, D13, N10, N10b, N10c; `design/Main.dc.html`
 (tweak *Visit*)
 **Change ID:** `20261219-animecream-first-visit-notice` (this repo only; the API does not change)
@@ -34,3 +34,5 @@ This repo only: `npm run seed && npm run build && npm run up`. Rollback: revert 
 | Date | Change |
 |---|---|
 | 2026-12-19 | Built and verified locally |
+| 2026-12-19 | PR [animecream-react#19](https://github.com/anderOkgo/animecream-react/pull/19) open, CI green. Deployed: `version.json` served e55fc3b, `sw.js` 3.3.40 |
+| 2026-12-19 | Production browser check and `npm run smoke` **not passed yet**: right after the deploy the host began to reset every connection from the home IP (all subdomains, HTTP and HTTPS), while the site answered 200 from nine other countries. Cause not confirmed; it began during the smoke run and two more browsers opened at the same time. Pending: repeat both, one at a time |
