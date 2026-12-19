@@ -30,6 +30,11 @@
   loaded the helper in place of the component.
 - An error other than being offline shows the existing "error loading data" text: the spec names only the offline one.
 
+## Bugs found during development
+- **Two older Tab suites made the real summary request** once Tab asked for it on mounting. Locally they passed; in
+  the CI the answer sometimes came after the file had ended, and Vitest failed the run with every test green. They now
+  mock `helpHttp`, as a suite that renders `Tab` must. Tests only: the released bundle does not change.
+
 ## Files
 - New: `src/Components/WhatsNew/` (`newsData.js` texts, address and requests; `NewsNotice.jsx`; `WhatsNew.jsx`),
   `src/hooks/useWhatsNew.js`, `src/Components/Admin/ReplaceDialog.jsx`, `test/e2e/whats-new.spec.js`.

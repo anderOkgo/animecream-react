@@ -26,6 +26,8 @@ vi.mock('../../Admin/AdminPanel', () => ({
   default: () => <div data-testid="admin-panel-mock" />,
 }));
 
+// What's new asks for its summary when Tab mounts (its own suite: Tab.news.test.jsx); no real request here
+vi.mock('../../../helpers/helpHttp', () => ({ default: { get: vi.fn(async () => ({ err: {} })) } }));
 vi.mock('../../MyLists/ListManager', () => ({
   default: ({ onClose, onLoadSeries, onListSelected }) => (
     <div data-testid="list-manager-mock">
