@@ -46,6 +46,26 @@
   line-height: 1;
 }
 
+/* Toolbar button while it is being pointed out: at the edge of the scrolling toolbar, over the others */
+.toolbar-btn.news-marked {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  animation: news-marked 1s ease-in-out 3;
+}
+
+@keyframes news-marked {
+  50% {
+    box-shadow: inset 0 0 0 3px var(--color-highlight);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolbar-btn.news-marked {
+    animation: none;
+  }
+}
+
 /* Page */
 .news {
   text-align: left;

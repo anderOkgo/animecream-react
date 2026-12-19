@@ -41,8 +41,10 @@ export const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, name) => va
 
 const counted = (t, n, one, many) => (n > 0 ? [fill(t(n === 1 ? one : many), { n })] : []);
 
-export const noticeText = (t, { new_series, top10_changes }) =>
-  fill(t('newsNotice'), {
+/** `first`: the notice of a first visit, which also tells where to find them later. */
+export const noticeText = (t, { new_series, top10_changes, first }) =>
+  fill(t(first ? 'newsFirstNotice' : 'newsNotice'), {
+    button: t('whatsNew'),
     what: [
       ...counted(t, new_series, 'newsSeriesOne', 'newsSeriesMany'),
       ...counted(t, top10_changes, 'newsTop10One', 'newsTop10Many'),

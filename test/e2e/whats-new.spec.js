@@ -41,12 +41,18 @@ test.describe("What's new", () => {
     const notice = page.locator('.news-notice');
     const lineOf = (series) => page.locator('.news-item', { hasText: series }).first();
 
-    // First visit: no notice
+    // First visit with nothing new: no notice. The catalog's own new series are left out of the answer,
+    // so the story does not depend on what the database holds
+    await page.route('**/changes/summary', async (route) => {
+      const answer = await (await route.fetch()).json();
+      await route.fulfill({ json: { ...answer, data: { ...answer.data, new_ids: [] } } });
+    });
     const summary = page.waitForResponse((r) => r.url().includes('changes/summary'));
     await page.goto('/');
     await (await summary).finished();
     await expect(page.locator('.card').first()).toBeVisible();
     await expect(notice).toHaveCount(0);
+    await page.unroute('**/changes/summary');
 
     // A series enters: notice, page, card with its tag, and back
     const created = await request.post(`${API}/series/create-complete`, { headers, data: body });
@@ -69,6 +75,35 @@ test.describe("What's new", () => {
     await page.goBack();
     await expect(lineOf(name)).toBeVisible();
 
+    // Another person's first visit: the new series and where to find them, with the button in view
+    const other1 = await page.context().browser().newContext({ locale: 'es-CO', viewport: { width: 390, height: 844 } });
+    const first = await other1.newPage();
+    await first.goto('/');
+    await expect(first.locator('.news-notice')).toContainText(/En los últimos 14 días: \d+ series? nuevas?\. Siempre las encuentras en «Novedades»\./);
+    const marked = first.locator('.toolbar-btn.news-marked');
+    const inView = async () => {
+      const box = await marked.boundingBox();
+      return box.x >= 0 && box.x + box.width <= 390;
+    };
+    expect(await inView()).toBe(true);
+    if (SHOTS) await first.screenshot({ path: `${SHOTS}/6-primera.png` });
+    await first.getByRole('button', { name: 'Ver', exact: true }).click();
+    await expect(first.locator('.news-item').first()).toBeVisible();
+    await first.waitForTimeout(250);
+    await first.getByRole('button', { name: 'Volver al catálogo' }).click();
+    await expect(first.locator('.news-notice')).toHaveCount(0);
+    expect(await inView()).toBe(true);
+    if (SHOTS) await first.screenshot({ path: `${SHOTS}/7-despues.png` });
+    await first.waitForTimeout(250);
+    await marked.click();
+    await expect(first.locator('.news-item').first()).toBeVisible();
+    await expect(first.locator('.news-marked')).toHaveCount(0);
+    await first.reload();
+    await first.goto('/');
+    await expect(first.locator('.card').first()).toBeVisible();
+    await expect(first.locator('.news-notice')).toHaveCount(0);
+    await other1.close();
+
     // The address works on its own; the notice does not come back
     await page.goto('/novedades');
     await expect(lineOf(name)).toBeVisible();
@@ -90,6 +125,7 @@ test.describe("What's new", () => {
     await page.locator('.btn-primary.btn-block').click();
     await expect(page.locator('.login-overlay')).toHaveCount(0, { timeout: 10000 });
     await page.getByRole('button', { name: 'Novedades' }).click();
+    await page.waitForTimeout(250); // faster than a person: two navigations within 100 ms count as one
     await page.getByRole('button', { name, exact: true }).click();
     await card.locator('.card-edit-btn').click();
     await expect(page.locator('.admin-form textarea')).toHaveValue(new RegExp(name)); // an edit opens as JSON
