@@ -133,6 +133,17 @@ export const seriesForSubmit = (useForm, formData, jsonData) => {
   };
 };
 
+const comparableName = (name) =>
+  String(name)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, '')
+    .toLowerCase();
+
+/** Whether a submit gives the series another name; capitals, accents and spaces do not count (SPEC §8, N8c). */
+export const isRenamed = (seriesData, originalName) =>
+  Boolean(seriesData.name && originalName) && comparableName(seriesData.name) !== comparableName(originalName);
+
 export const sortedGenreIds = (seriesData) =>
   seriesData.genres ? seriesData.genres.map((id) => Number(id)).sort((a, b) => a - b) : [];
 

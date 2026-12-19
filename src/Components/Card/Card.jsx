@@ -17,6 +17,7 @@ const Card = ({
   onAddToList,
   onFilteredDataChange,
   navigation,
+  newIds = [],
 }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [dataset, setDataset] = useState([]);
@@ -100,6 +101,7 @@ const Card = ({
                   onEdit={onEditSeries}
                   onAddToList={onAddToList}
                   navigation={navigation}
+                  isNew={newIds.includes(Number(el.id))}
                 />
               </ErrorBoundary>
             );

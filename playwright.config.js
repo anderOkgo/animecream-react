@@ -8,6 +8,9 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: './test/e2e',
   fullyParallel: false,
+  // One at a time: every spec reads or writes the same local database, and a series that one creates
+  // (first in the catalog, maybe with no image yet) shows up in the others.
+  workers: 1,
   retries: 0,
   reporter: 'list',
   use: {

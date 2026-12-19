@@ -1,0 +1,161 @@
+/* Notice above the catalog */
+.news-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 26px;
+  padding: 4px 4px 4px 12px;
+  border: 1px solid var(--brand-accent);
+  border-radius: 6px;
+  background: var(--text-invert);
+}
+
+.news-notice-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--text-body);
+}
+
+.news-notice button,
+.news button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.news-notice .news-notice-open {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--white);
+  border-radius: 6px;
+  background: var(--brand-primary);
+  color: var(--white);
+  font-weight: bold;
+}
+
+.news-notice .news-notice-close,
+.news .news-back {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: none;
+  color: var(--text-heading);
+  font-size: 24px;
+  line-height: 1;
+}
+
+/* Page */
+.news {
+  text-align: left;
+}
+
+.news-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+
+.news .news-back {
+  margin-left: -12px;
+}
+
+.news h1 {
+  margin: 0;
+  font-size: 22px;
+  color: var(--text-heading);
+}
+
+.news section {
+  margin-bottom: 20px;
+}
+
+.news h2 {
+  margin: 12px 0 4px;
+  font-size: 15px;
+  color: var(--text-heading);
+}
+
+.news ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.news-item-hidden {
+  opacity: 0.6;
+}
+
+.news-image {
+  flex: none;
+  width: 40px;
+  height: 58px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.news-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand-primary);
+  color: var(--white);
+  font-weight: bold;
+}
+
+.news-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.news .news-name {
+  display: block;
+  padding: 4px 0;
+  border: none;
+  background: none;
+  color: var(--text-heading);
+  font-weight: bold;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.news button.news-name {
+  text-decoration: underline;
+}
+
+.news-line {
+  font-size: 14px;
+  color: var(--text-body);
+}
+
+.news .news-btn {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: none;
+  color: var(--text-heading);
+}
+
+.news .news-more {
+  display: block;
+  margin: 0 auto 24px;
+  padding: 0 20px;
+}
+
+.news-status {
+  margin: 48px 0;
+  text-align: center;
+  color: var(--text-body);
+}

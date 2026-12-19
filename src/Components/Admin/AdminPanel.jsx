@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef } from 'react';
 import helpHttp from '../../helpers/helpHttp';
 import { loadOptions as loadCachedOptions, readOptions } from '../../helpers/optionsCache';
-import { emptyForm, seriesToJsonText, seriesToForm, seriesForSubmit } from './seriesData';
+import { emptyForm, seriesToJsonText, seriesToForm, seriesForSubmit, isRenamed } from './seriesData';
 import { STOP, seriesUrl, bearerToken, submitUpdate, submitCreate } from './seriesSubmit';
 import { ModeToggle, SeriesFormFields, SeriesJsonField, ImageField } from './SeriesFields';
+import ReplaceDialog from './ReplaceDialog';
 import './AdminPanel.css';
 
 // Reading a series, the submit's requests and the form's parts live beside this file
@@ -39,6 +40,10 @@ const AdminPanel = ({ t, seriesToEdit, onEditCancel, onEditComplete, setProc, pr
   const [originalTitles, setOriginalTitles] = useState([]); // IDs for removal
   const [originalTitleNames, setOriginalTitleNames] = useState([]); // Names for comparison
 
+  // The name the edited series had, and the question asked when a submit changes it (SPEC §8, D12)
+  const [originalName, setOriginalName] = useState('');
+  const [renaming, setRenaming] = useState(null); // { from, to } while it is asked
+
   // Load genres and demographics
   useEffect(() => {
     loadOptions();
@@ -47,6 +52,7 @@ const AdminPanel = ({ t, seriesToEdit, onEditCancel, onEditComplete, setProc, pr
   // Load series data when in edit mode
   useEffect(() => {
     submitGenerationRef.current += 1; // cancel any in-flight submit
+    setRenaming(null);
     if (isEditMode) {
       activeEditIdRef.current += 1;
       const myGeneration = activeEditIdRef.current;
@@ -101,6 +107,7 @@ const AdminPanel = ({ t, seriesToEdit, onEditCancel, onEditComplete, setProc, pr
     const loaded = seriesToForm(data, demographics);
     setOriginals(loaded.originalGenres, loaded.originalTitleIds, loaded.originalTitleNames);
     setFormData(loaded.form);
+    setOriginalName(loaded.form.name);
   };
 
   const fetchAndShowSeries = async (isCurrent) => {
@@ -210,13 +217,14 @@ const AdminPanel = ({ t, seriesToEdit, onEditCancel, onEditComplete, setProc, pr
     );
   };
 
-  const sendSeries = async (mySubmitGen) => {
+  const sendSeries = async (mySubmitGen, isReplacement) => {
     let seriesData;
     try {
       seriesData = seriesForSubmit(useForm, formData, jsonData);
     } catch (parseError) {
       return failSubmit({ type: 'error', prefixKey: 'invalidDataFormat', error: parseError.message, fallbackKey: 'errorUnknown' });
     }
+    if (isReplacement) seriesData = { ...seriesData, is_replacement: true };
     const token = bearerToken();
     if (isEditMode && !seriesId) return failSubmit({ type: 'error', key: 'errorUpdatingSeries' });
 
@@ -231,13 +239,35 @@ const AdminPanel = ({ t, seriesToEdit, onEditCancel, onEditComplete, setProc, pr
     completeSubmit(outcome, mySubmitGen);
   };
 
-  const handleSubmit = async (e) => {
+  /** { from, to } when an edit gives the series another name, else null. */
+  const renameInSubmit = () => {
+    if (!isEditMode) return null;
+    try {
+      const seriesData = seriesForSubmit(useForm, formData, jsonData);
+      return isRenamed(seriesData, originalName) ? { from: originalName, to: seriesData.name } : null;
+    } catch {
+      return null; // not valid JSON: the submit says so
+    }
+  };
+
+  const handleSubmit = (e) => {
     e.preventDefault();
     if (!init || proc) {
       setGlobalMessage({ type: 'warning', key: 'transactionWaiting' });
       return;
     }
     if (isSubmitting.current) return;
+    const rename = renameInSubmit();
+    if (rename) setRenaming(rename);
+    else submit(false);
+  };
+
+  const handleRenameAnswer = (isReplacement) => {
+    setRenaming(null);
+    submit(isReplacement);
+  };
+
+  const submit = async (isReplacement) => {
     isSubmitting.current = true;
     submitGenerationRef.current += 1;
     const mySubmitGen = submitGenerationRef.current;
@@ -250,7 +280,7 @@ const AdminPanel = ({ t, seriesToEdit, onEditCancel, onEditComplete, setProc, pr
     if (!isEditMode && !imageFile) return failSubmit({ type: 'error', key: 'imageRequiredToCreate' });
 
     try {
-      await sendSeries(mySubmitGen);
+      await sendSeries(mySubmitGen, isReplacement);
     } catch (error) {
       failSubmit({ type: 'error', prefixKey: 'errorPrefix', error: error.message, fallbackKey: 'errorUnknown' });
     }
@@ -308,6 +338,15 @@ const AdminPanel = ({ t, seriesToEdit, onEditCancel, onEditComplete, setProc, pr
           {submitText(label, isEditMode, loading)}
         </button>
       </form>
+      {renaming && (
+        <ReplaceDialog
+          t={t}
+          {...renaming}
+          keepsImage={!imageFile}
+          onAnswer={handleRenameAnswer}
+          onCancel={() => setRenaming(null)}
+        />
+      )}
     </div>
   );
 };

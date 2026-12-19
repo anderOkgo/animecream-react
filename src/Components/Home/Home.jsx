@@ -22,6 +22,7 @@ import {
   isYearOnlyOptBody,
 } from '../../helpers/catalogStorage';
 import { Helmet } from 'react-helmet-async';
+import { isNewsPath } from '../WhatsNew/newsData';
 
 // An error payload is only ever set as { type: 'i18nKey', key } or { type: 'http', err } with the
 // API's err (always an object), and resolved only when there is one, so the old checks for a missing
@@ -58,10 +59,14 @@ const Home = ({
   setIsAdvancedSearchVisible,
   onAddToList,
   loadByIds: externalLoadByIds,
+  loadFresh = false,
   onSeriesDataChange,
   onSetOptReady,
   navigation,
   onShowListManager,
+  onShowNews,
+  newsNotice = null,
+  newIds,
 }) => {
   const { t: translate, language: activeLanguage } = useLanguage();
   const [loadByIds, setLoadByIds] = useState(externalLoadByIds);
@@ -76,6 +81,9 @@ const Home = ({
 
   const tipoParam = useMemo(() => {
     const pathname = window.location.pathname;
+
+    // /novedades is the What's new page, shown over the catalog (SPEC §8), not a genre
+    if (isNewsPath(pathname)) return null;
 
     // /list/[id1,id2,...] — shared list route; normalized to "lista,id1,id2,..." for tipoLista
     const listaMatch = pathname.match(/^\/list\/([^/]+)\/?$/);
@@ -494,7 +502,9 @@ const Home = ({
           throw new Error('No valid IDs to load');
         }
 
-        const cached = getCachedFullCatalog();
+        // A series opened from What's new is asked to the API: the cached catalog may still not have
+        // it, or have the series it replaced under the same id
+        const cached = loadFresh && !isAppOffline() ? null : getCachedFullCatalog();
         if (cached) {
           const filtered = applyCatalogQuery(cached, { id: ids });
           setDb(filtered);
@@ -1037,8 +1047,12 @@ const Home = ({
           <button className="toolbar-btn top250-btn" onClick={handleTop250} title="Top 250">
             Top 250
           </button>
+          <button className="toolbar-btn" onClick={onShowNews}>
+            {translate('whatsNew')}
+          </button>
         </div>
       )}
+      {newsNotice}
 
       <SearchMethod
         setOpt={setOptWithHistory}
@@ -1108,6 +1122,7 @@ const Home = ({
           onEditSeries={onEditSeries}
           onAddToList={onAddToList}
           onFilteredDataChange={onSeriesDataChange}
+          newIds={newIds}
         />
       ) : (
         filteredDb &&
