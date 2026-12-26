@@ -1,6 +1,6 @@
 # The catalog search says it accepts "," and "+"
 
-**Date:** 2026-12-26 · **Branch:** `fix/20261226-search-placeholder`
+**Date:** 2026-12-26 · **Branch:** `fix/20261226-search-placeholder` · **Released in:** 2026-12-26 (`sw.js` 3.3.41)
 **Implements:** `module-docs/apps/animecream/SPEC.md`, catalog toolbar (copy only, no behavior change)
 **Change ID:** `20261226-search-placeholder`
 
@@ -19,4 +19,5 @@ only a text changes.
 ## Version history
 | Date | Change |
 |---|---|
-| 2026-12-26 | Created. Not deployed yet |
+| 2026-12-26 | Created |
+| 2026-12-26 | PR [animecream-react#20](https://github.com/anderOkgo/animecream-react/pull/20) open, CI green. Deployed from the branch: `version.json` serves 5bcc9c0, `sw.js` 3.3.41, the live bundle has both texts, `npm run smoke` 7/7 |
