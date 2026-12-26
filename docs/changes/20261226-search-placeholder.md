@@ -21,3 +21,4 @@ only a text changes.
 |---|---|
 | 2026-12-26 | Created |
 | 2026-12-26 | PR [animecream-react#20](https://github.com/anderOkgo/animecream-react/pull/20) open, CI green. Deployed from the branch: `version.json` serves 5bcc9c0, `sw.js` 3.3.41, the live bundle has both texts, `npm run smoke` 7/7 |
+| 2026-12-26 | Merged by the owner's instruction: PR animecream-react#20 (d971d13). Nothing to redeploy: only this document changed after 5bcc9c0 |
