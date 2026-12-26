@@ -105,7 +105,7 @@ function TableSearch({ setCurrentPage, setFilteredData, setItemsPerPage, dataset
               setShowSuggestions(true);
             }
           }}
-          placeholder={t('search')}
+          placeholder={t('searchPlaceholder')}
         />
         {showSuggestions && (
           <SearchSuggestions

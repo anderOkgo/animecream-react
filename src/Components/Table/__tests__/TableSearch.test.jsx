@@ -33,7 +33,7 @@ describe('TableSearch', () => {
     renderTableSearch({ setFilteredData });
     setFilteredData.mockClear();
 
-    fireEvent.change(screen.getByPlaceholderText('search'), { target: { value: 'na' } });
+    fireEvent.change(screen.getByPlaceholderText('searchPlaceholder'), { target: { value: 'na' } });
 
     const [sorted] = setFilteredData.mock.calls.at(-1);
     expect(sorted.map((i) => i.production_name)).toEqual(['Nana', 'Naruto']); // rank 1 before rank 2
@@ -42,7 +42,7 @@ describe('TableSearch', () => {
   it('resets to page 1 and clears the suggestion selection on every keystroke', () => {
     const setCurrentPage = vi.fn();
     renderTableSearch({ setCurrentPage });
-    fireEvent.change(screen.getByPlaceholderText('search'), { target: { value: 'n' } });
+    fireEvent.change(screen.getByPlaceholderText('searchPlaceholder'), { target: { value: 'n' } });
     expect(setCurrentPage).toHaveBeenCalledWith(1);
   });
 
@@ -59,7 +59,7 @@ describe('TableSearch', () => {
   it('selecting a suggestion via keyboard sets the search term and resets to page 1', () => {
     const setCurrentPage = vi.fn();
     renderTableSearch({ setCurrentPage });
-    const input = screen.getByPlaceholderText('search');
+    const input = screen.getByPlaceholderText('searchPlaceholder');
     input.focus();
 
     fireEvent.change(input, { target: { value: 'na' } });
@@ -72,7 +72,7 @@ describe('TableSearch', () => {
   it('picks a suggestion with a click, and lets other keys through', () => {
     const setCurrentPage = vi.fn();
     const { container } = renderTableSearch({ setCurrentPage });
-    const input = screen.getByPlaceholderText('search');
+    const input = screen.getByPlaceholderText('searchPlaceholder');
     input.focus();
     fireEvent.change(input, { target: { value: 'na' } });
     fireEvent.keyDown(input, { key: 'a' }); // not a suggestion key: left to the input
@@ -83,7 +83,7 @@ describe('TableSearch', () => {
 
   it('shows the suggestions again when the input gets the focus back, but not without a term', () => {
     const { container } = renderTableSearch();
-    const input = screen.getByPlaceholderText('search');
+    const input = screen.getByPlaceholderText('searchPlaceholder');
     fireEvent.focus(input);
     expect(container.querySelector('.search-suggestions')).toBeNull();
 
