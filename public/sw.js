@@ -1,4 +1,4 @@
-const VERSION = '3.3.41';
+const VERSION = '3.3.42';
 const CACHE_NAME = `animecream-${VERSION}`;
 const appfiles = ['./img/icon/android-icon-192x192.png'];
 
