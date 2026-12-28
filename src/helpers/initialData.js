@@ -930,7 +930,7 @@ const initialData = [
   },
   {
     production_name: 'Ghost in the Shell: Stand Alone Complex',
-    production_year: 2003,
+    production_year: 2002,
     production_description:
       'Presentan un mundo lleno de tendencias tecnológicas y cambios políticos-sociales emergentes que tienden a salirse de control, por esta razón es necesario de un escuadrón especial que se encargue de investigar y controlar esta clase de crímenes y problemas tecnológicos que se presentan en esta versión de mundo distópico.',
     production_description_en:
