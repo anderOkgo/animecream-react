@@ -10,7 +10,7 @@ Every component lives in its own folder under `src/Components/`, named exactly l
 
 Functional components only, no class components anywhere in this codebase. A component's props are destructured directly in the function signature (`function CardRow({ el, t, language, ... })`), never accessed via a `props` object.
 
-**PropTypes are used, but inconsistently — not a project-wide convention.** 6 of 20 component files (`Login.jsx`, `InstallPrompt.jsx`, `Status.jsx`, `SearchSuggestions.jsx`, `TablePagination.jsx`, `TableSearch.jsx`) declare `.propTypes`; the rest don't, including components with equally complex prop surfaces (`AdminPanel.jsx`, `Home.jsx`). `prop-types` isn't even a declared dependency — it resolves today only because something else pulls it in transitively. One file (`Menu.jsx`) has a `Menu.propTypes = {...}` block, but it's commented out — dead code, not a real usage; don't count it. A new component should follow whichever of these two patterns its immediate neighbors use, not assume either is "the" convention — and shouldn't be the one to unilaterally decide the whole codebase should adopt PropTypes everywhere; that's a project-wide call, not a per-component one.
+**PropTypes are used, but inconsistently — not a project-wide convention.** 6 of 24 component files (`Login.jsx`, `InstallPrompt.jsx`, `Status.jsx`, `SearchSuggestions.jsx`, `TablePagination.jsx`, `TableSearch.jsx`) declare `.propTypes`; the rest don't, including components with equally complex prop surfaces (`AdminPanel.jsx`, `Home.jsx`). `prop-types` is a declared dependency in `package.json`. One file (`Menu.jsx`) has a `Menu.propTypes = {...}` block, but it's commented out — dead code, not a real usage; don't count it. A new component should follow whichever of these two patterns its immediate neighbors use, not assume either is "the" convention — and shouldn't be the one to unilaterally decide the whole codebase should adopt PropTypes everywhere; that's a project-wide call, not a per-component one.
 
 ## 2. State management: prop-drilling, not Context — the one deliberate exception is `useLanguage`
 
@@ -24,7 +24,7 @@ The **one exception** is `useLanguage.js`, which exports both the hook *and* a `
 
 Every hook is `export const use<Name> = () => { ... }` in its own file, named `use<Name>.js` (note: **`.js`, not `.jsx`** — even though `finan-react`'s equivalent hooks use `.jsx`; neither hook file in either app renders JSX directly, this is a naming-convention divergence between the two sibling repos, not a functional one — see "Known deviations"). A hook returns a plain object of values/setters/callbacks; none of them return JSX.
 
-`useLanguage.js` is the only hook that also exports a Context/Provider pair (§2). Every other hook (`useAlive`, `useTheme`, `useNavigationHistory`, `useSwipeableTabs`, `useTextToSpeech`, `useSearchSuggestions`, `useInstallPrompt`) is self-contained — no hook-to-hook composition beyond React's own built-ins.
+`useLanguage.js` is the only hook that also exports a Context/Provider pair (§2). Every other hook (`useAlive`, `useTheme`, `useNavigationHistory`, `useSwipeableTabs`, `useTextToSpeech`, `useSearchSuggestions`, `useInstallPrompt`, `useWhatsNew`) is self-contained — no hook-to-hook composition beyond React's own built-ins.
 
 ## 4. The `services/` layer: this app's only contract with `module-api`
 
@@ -65,7 +65,7 @@ Unit/component tests live in `__tests__/` folders next to the file they cover (`
 |---|---|---|
 | Hook files use `.js`, `finan-react`'s use `.jsx`, for the same kind of file | This repo vs. `finan-react` | Not unified — cosmetic, not functional (neither app's hooks render JSX). A regenerator should pick one extension convention per app, not assume it's shared across the two sibling repos. |
 | `helpHttp.js` has diverged from `finan-react`'s copy (this one handles multipart `FormData`; `finan-react`'s doesn't, it has the timeout and error handling only) | Both repos | Not synced. `finan-react`'s version is the one to catch up, if this is ever revisited — this repo's is strictly more capable. |
-| PropTypes used on 6 of 20 component files, not the rest; `prop-types` isn't a declared dependency | This repo | Left as-is (see §1) — not a convention to extend to every component, not worth ripping out of the 5 either. |
+| PropTypes used on 6 of 24 component files, not the rest | This repo | Left as-is (see §1) — not a convention to extend to every component, not worth ripping out of the 5 either. |
 | `data.service.js` was a dead/wrong copy of `finan-react`'s finance-module client | This repo | **Fixed** in Phase 4 (2026-07-19) — stripped to just `.boot()`, the only method anything actually calls. |
 | `Table.jsx`, `MyLists.jsx`, `AddToListModal.jsx`, `ListView.jsx` were fully orphaned (zero real importers) | This repo | **Fixed** — deleted during Phase 2.5/Phase 4 (see `docs/specification-roadmap.md`). |
 

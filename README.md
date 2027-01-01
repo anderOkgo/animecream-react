@@ -32,7 +32,7 @@ npm run parity    # offline catalog filter vs the API, local module-api only (sc
 2. `module-api` built and running locally: `cd ../module-api && npm run build && node dist/index.js` (listens on `http://localhost:3001`).
 3. `npm run test:e2e` — this automatically starts the Vite dev server on port 5180 with `VITE_API_BASE_URL=http://localhost:3001/` (see `src/helpers/apiConfig.js`), overriding `set.json`'s production default.
 
-The admin-login test needs real credentials: copy `.env.e2e.local.example` to `.env.e2e.local` (gitignored) and fill in a real account. Without it, that test is skipped automatically — the public catalog tests still run.
+The admin-login specs (`auth.spec.js`, `admin.spec.js`, `whats-new.spec.js`) need real credentials: copy `.env.e2e.local.example` to `.env.e2e.local` (gitignored) and fill in a real account. Without it, those specs are skipped automatically — the public catalog tests still run.
 
 ## Deploy
 
